@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>메신저 미션 | Brity 메신저 정착 길라잡이</title>
-<meta name="description" content="세 가지 미션을 깨고 행복 쿠키를 열어요. 2분 미니게임.">
+<meta name="description" content="세 가지 미션 중 하나를 골라 해 보세요.">
 <meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Brity 메신저 정착 길라잡이">
 <meta property="og:title" content="메신저 미션 | Brity 메신저 정착 길라잡이">
-<meta property="og:description" content="세 가지 미션을 깨고 행복 쿠키를 열어요. 2분 미니게임.">
+<meta property="og:description" content="세 가지 미션 중 하나를 골라 해 보세요.">
 <meta property="og:url" content="https://brity-guide.vercel.app/play.html">
 <meta property="og:image" content="https://brity-guide.vercel.app/img/play/og-game.jpg">
 <meta property="og:image:width" content="1200">
@@ -294,6 +294,25 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
 
 /* hidden 속성이 .btn 의 display 에 덮이지 않게 */
 [hidden]{display:none!important}
+/* 미션 하나 고르기 */
+.map.grid .path{display:none}
+.pick-hint{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;margin:12px 0 0;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.92);color:var(--blue2);font-weight:900;font-size:1.02rem;text-align:center;box-shadow:0 5px 0 #C9D4F5}
+/* 첫 화면: 미션 3개 고르기 카드 */
+.map.choose{display:grid;grid-template-columns:1fr;gap:12px;padding:0}
+.map.choose #m1,.map.choose #m2,.map.choose #m3{grid-area:auto}
+.map.choose .island.art,.map.choose .island.art.r{position:relative;width:auto;margin:0;display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);align-items:center;gap:8px;padding:6px 44px 6px 6px;border-radius:22px;background:rgba(255,255,255,.86);box-shadow:0 5px 0 #C9D4F5,0 14px 24px -16px rgba(31,42,90,.35)}
+.map.choose .island.art::before{display:none}
+.map.choose .island.art .isl{width:100%;height:auto;max-height:16vh;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(44,58,140,.18))}
+.map.choose .island.art .lab,.map.choose .island.art.r .lab{margin:0;padding:0;background:none;border:0;box-shadow:none;gap:10px}
+.map.choose .island .num{width:28px;height:28px;font-size:.9rem}
+.map.choose .island .lab b{font-size:1.06rem;line-height:1.25}
+.map.choose .island .lab small{font-size:.78rem}
+.map.choose .island .lock{position:absolute;top:50%;right:12px;transform:translateY(-50%);margin:0;width:30px;height:30px;border-radius:10px;background:#E6E8F2;color:#8A90A8;display:grid;place-items:center;font-size:.9rem}
+.map.choose .island .lock.go{background:var(--blue);color:#fff;box-shadow:0 2px 0 var(--blue2)}
+.map.choose .island .lock.done{background:var(--ok);color:#fff}
+.map.choose .island.art.locked{opacity:.75}
+.map.choose .island.cur:active{transform:scale(.98)}
+@media (max-height:700px){.map.choose{gap:9px}.map.choose .island.art .isl{max-height:13.5vh}}
 /* 소리 버튼 */
 .top-r{display:flex;align-items:center;gap:8px}
 .snd{width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:var(--blue2);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 3px 0 #C9D4F5,0 8px 18px -10px rgba(31,42,90,.35)}
@@ -304,23 +323,20 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
 </head>
 <body>
 <div class="app">
-  <div class="top"><a class="brand" href="index.html"><i>B</i>Brity 정착 길라잡이</a><div class="top-r"><button class="snd" id="sndBtn" type="button" aria-pressed="true" aria-label="소리 끄기"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg class="offi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></button><div class="pill" aria-label="스탬프"><span class="st">★</span><span id="stampCnt">0</span>&nbsp;/ 3</div></div></div>
+  <div class="top"><a class="brand" href="index.html"><i>B</i>Brity 정착 길라잡이</a><div class="top-r"><button class="snd" id="sndBtn" type="button" aria-pressed="true" aria-label="소리 끄기"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><svg class="offi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></button><div class="pill" aria-label="스탬프"><span class="st">★</span><span id="stampCnt">0</span>&nbsp;/ 1</div></div></div>
   <div class="toast" id="toast" aria-live="polite"></div>
 
   <!-- 시작: 지도 -->
   <section class="screen active" id="s-intro">
     <div class="title3d">메신저 미션</div>
-    <p class="sub3d">세 가지 미션을 깨고 행복 쿠키를 열어요!</p>
-    <div class="center"><span class="chip-time">⏱ 약 2분</span></div>
-    <div class="map grid" id="map">
+    <p class="sub3d">세 가지 미션 중 하나를 골라 보세요!</p>
+    <div class="map choose" id="map" role="list" aria-label="미션 고르기">
       <svg class="path" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M 25 26 C 42 16, 58 16, 75 26 C 88 40, 12 58, 25 72 C 42 82, 58 82, 75 72" fill="none" stroke="#F3E6C8" stroke-width="2.4" stroke-dasharray="3 3" stroke-linecap="round"/></svg>
-      <a class="island cookie-island art r locked" id="mCookie" href="#"><img class="isl" src="img/play/island-cookie.webp" alt="" width="720" height="528"><span class="lock" id="lkC">🔒</span><div class="lab"><div><b>행복 포춘쿠키</b><small>나를 위한 행복 한마디</small></div></div></a>
-      <a class="island i3 art locked" id="m3" href="#" data-st="3"><img class="isl" src="img/play/island-3.webp" alt="" width="720" height="564"><span class="lock" id="lk3">🔒</span><div class="lab"><span class="num">3</span><div><b>퇴근 후엔 잠시 쉼</b><small>알림 관리</small></div></div></a>
-      <a class="island i2 art r locked" id="m2" href="#" data-st="2"><img class="isl" src="img/play/island-2.webp" alt="" width="720" height="550"><span class="lock" id="lk2">🔒</span><div class="lab"><span class="num">2</span><div><b>답장 대신 체크!</b><small>답글 정리</small></div></div></a>
       <a class="island i1 art cur" id="m1" href="#" data-st="1"><img class="isl" src="img/play/island-1.webp" alt="" width="720" height="516"><span class="lock go" id="lk1">▶</span><div class="lab"><span class="num">1</span><div><b>이 메시지, 어디로?</b><small>공지 분류</small></div></div></a>
+      <a class="island i2 art r locked" id="m2" href="#" data-st="2"><img class="isl" src="img/play/island-2.webp" alt="" width="720" height="550"><span class="lock" id="lk2">🔒</span><div class="lab"><span class="num">2</span><div><b>답장 대신 체크!</b><small>답글 정리</small></div></div></a>
+      <a class="island i3 art locked" id="m3" href="#" data-st="3"><img class="isl" src="img/play/island-3.webp" alt="" width="720" height="564"><span class="lock" id="lk3">🔒</span><div class="lab"><span class="num">3</span><div><b>퇴근 후엔 잠시 쉼</b><small>알림 관리</small></div></div></a>
     </div>
-    <button class="btn" id="start">첫 번째 미션 시작 ▶</button>
-    <p class="mapfoot">스탬프 3개를 모으면 행복 쿠키가 열려요.<small>정답이 정해진 시험이 아니에요. 길라잡이의 예시 기준으로 체험하고, 학교의 약속은 함께 정해요.</small></p>
+    <p class="mapfoot">하나만 골라 끝까지 해 보세요.<small>정답이 정해진 시험이 아니에요. 길라잡이의 예시 기준으로 체험하고, 학교의 약속은 함께 정해요.</small></p>
     <p class="foot">2026 경기도학교업무개선정책실행연구회 1분과</p>
   </section>
 
@@ -383,20 +399,20 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
   <section class="screen gr" id="s-gr">
     <div class="card">
       <div class="big">
-        <div class="eyebrow" id="grEyebrow">스탬프 1 획득</div>
+        <div class="eyebrow" id="grEyebrow">미션 완료 · 스탬프 획득</div>
         <div class="stampbig"><div><span>STAMP</span><big id="grNum">1</big></div></div>
         <div class="stars" id="grStars"><i>★</i><i>★</i><i>★</i></div>
         <div class="stat" id="grStat"></div>
       </div>
       <div class="lesson" id="grLesson"></div>
-      <button class="btn" id="grNext">다음 미션 ▶</button>
+      <button class="btn" id="grNext">마치기 ▶</button>
     </div>
   </section>
 
   <!-- 쿠키 고르기 -->
   <section class="screen cookie" id="s-cookie">
-    <div class="title3d">행복 쿠키 고르기</div>
-    <p class="sub3d">마음에 드는 쿠키를 하나 골라 주세요.</p>
+    <div class="title3d">깜짝 선물 도착!</div>
+    <p class="sub3d">미션을 마친 선물이에요. 행복 쿠키를 하나 골라 주세요.</p>
     <div class="grid6" id="ckgrid" role="group" aria-label="행복 쿠키"></div>
     <p class="fine">당신을 위한 행복 한마디가 기다려요.</p>
     <div class="reveal" id="ckReveal" hidden>
@@ -468,7 +484,7 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
   'use strict';
   var $=function(s,c){return (c||document).querySelector(s)}, $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
   window.addEventListener('error',function(e){ try{ var t=$('#toast'); t.textContent='오류: '+(e.message||'알 수 없음')+' ('+(e.lineno||'')+')'; t.className='toast show no'; setTimeout(function(){t.className='toast';},6000); }catch(x){} });
-  var stats={g1:{ok:0,total:0},g2:{wrong:0},g3:{leak:0}}; var pts={1:0,2:0,3:0}, combo=0, bestCombo=0; var earned={1:false,2:false,3:false};
+  var stats={g1:{ok:0,total:0},g2:{wrong:0},g3:{leak:0}}; var played=0; var pts={1:0,2:0,3:0}, combo=0, bestCombo=0; var earned={1:false,2:false,3:false};
   function addPts(g,n,label){ pts[g]+=n; var el=$('#pts'+g); if(el) el.textContent=pts[g]; var p=document.createElement('div'); p.className='pop'; p.textContent='+'+n+(label?' '+label:''); document.body.appendChild(p); setTimeout(function(){p.remove();},800); }
   function show(id){ $$('.screen').forEach(function(s){s.classList.remove('active');}); $(id).classList.add('active'); window.scrollTo(0,0); }
   var toastT; function toast(msg,cls){ if(cls==='ok') sfx('ok'); else if(cls==='no') sfx('no'); var t=$('#toast'); t.textContent=msg; t.className='toast show '+(cls||''); clearTimeout(toastT); toastT=setTimeout(function(){t.className='toast';},900); }
@@ -480,16 +496,11 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
 
   /* ---------- 지도 ---------- */
   function renderMap(){
-    var c=0; for(var k in earned) if(earned[k]) c++;
-    [1,2,3].forEach(function(n){ var el=$('#m'+n), lk=$('#lk'+n); var unlocked=(n===1)||earned[n-1]; el.classList.toggle('locked',!unlocked); el.classList.toggle('cur',unlocked&&!earned[n]); lk.className='lock'+(earned[n]?' done':(unlocked?' go':'')); lk.textContent=earned[n]?'✓':(unlocked?'▶':'🔒'); });
-    var ci=$('#mCookie'); ci.classList.toggle('locked',c<3); ci.classList.toggle('cur',c>=3); $('#lkC').textContent=c>=3?'▶':'🔒';
-    var next=!earned[1]?1:!earned[2]?2:!earned[3]?3:0;
-    $('#start').textContent=next?(['','첫 번째','두 번째','세 번째'][next]+' 미션 시작 ▶'):'행복 쿠키 열기 ✦';
+    var c=0; for(var k in earned) if(earned[k]) c++; var done=c>0;
+    [1,2,3].forEach(function(n){ var el=$('#m'+n), lk=$('#lk'+n); var locked=done&&!earned[n]; el.classList.toggle('locked',locked); el.classList.toggle('cur',!done); lk.className='lock'+(earned[n]?' done':(locked?'':' go')); lk.textContent=earned[n]?'✓':(locked?'🔒':'▶'); });
   }
   var starters={1:function(){brief(1,g1start);},2:function(){brief(2,g2start);},3:function(){brief(3,g3start);}};
-  [1,2,3].forEach(function(n){ $('#m'+n).addEventListener('click',function(e){ e.preventDefault(); if(this.classList.contains('locked')) { toast('먼저 앞 미션을 깨 주세요'); return; } starters[n](); }); });
-  $('#mCookie').addEventListener('click',function(e){ e.preventDefault(); if(this.classList.contains('locked')){ toast('스탬프 3개를 모으면 열려요'); return; } cookieStart(); });
-  $('#start').addEventListener('click',function(){ var next=!earned[1]?1:!earned[2]?2:!earned[3]?3:0; if(next) starters[next](); else cookieStart(); });
+  [1,2,3].forEach(function(n){ $('#m'+n).addEventListener('click',function(e){ e.preventDefault(); if(this.classList.contains('locked')) { toast('미션은 하나만 고를 수 있어요'); return; } starters[n](); }); });
 
   /* ---------- 미션 설명 ---------- */
   var BRIEF={
@@ -504,7 +515,7 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
        demo:'<span class="chip">내일 회의 자료 공유</span><span class="arr">→</span><span class="chip">⏰ 예약</span><span class="chip" style="margin-left:10px">⚠️ 폭설 등교 변경</span><span class="arr">→</span><span class="chip">지금</span>'}
   };
   var briefNext=null;
-  function brief(n,next){ var b=BRIEF[n]; $('#bfIsl').src='img/play/island-'+n+'.webp'; $('#bfEye').textContent=b.eye; $('#bfTitle').textContent=b.title; $('#bfRole').textContent=b.role; $('#bfRules').innerHTML=b.rules.map(function(r,i){return '<li><b>'+(i+1)+'</b><span>'+r+'</span></li>';}).join(''); $('#bfDemo').innerHTML='<span class="ex">예시</span>'+b.demo; briefNext=next; show('#s-brief'); }
+  function brief(n,next){ played=n; var b=BRIEF[n]; $('#bfIsl').src='img/play/island-'+n+'.webp'; $('#bfEye').textContent=b.eye; $('#bfTitle').textContent=b.title; $('#bfRole').textContent=b.role; $('#bfRules').innerHTML=b.rules.map(function(r,i){return '<li><b>'+(i+1)+'</b><span>'+r+'</span></li>';}).join(''); $('#bfDemo').innerHTML='<span class="ex">예시</span>'+b.demo; briefNext=next; show('#s-brief'); }
   $('#bfStart').addEventListener('click',function(){ if(briefNext) briefNext(); });
 
   /* ---------- 게임 1: 공지 분류 스와이프 ---------- */
@@ -546,7 +557,7 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
     c.addEventListener('mousedown',down); window.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
   }
   $$('#g1bins .bin').forEach(function(b){ b.addEventListener('click',function(){ if($('#g1stage .cardq')) g1answer(b.getAttribute('data-bin')); }); });
-  function g1end(){ stamp(1); result(1,'스탬프 1 획득','길라잡이 기준과 일치 <b>'+stats.g1.ok+'</b>/'+G1.length,'약속 ① 용도 구분 (길라잡이 예시)','<ul class="ll"><li><b>[워크스페이스]</b> 공식 공지와 자료</li><li><b>[대화방 공지]</b> 짧은 즉시 안내</li><li><b>[대화]</b> 개별 협의</li><li><b>[쪽지]</b> 답장 필요 없는 전달</li><li><b>[드라이브]</b> 함께 쓰는 문서</li></ul><p class="ln">정답이 아니라 출발점. 우리 학교 기준은 TF팀이 함께 정합니다.</p>',function(){ brief(2,g2start); }); }
+  function g1end(){ stamp(1); result(1,'스탬프 1 획득','길라잡이 기준과 일치 <b>'+stats.g1.ok+'</b>/'+G1.length,'약속 ① 용도 구분 (길라잡이 예시)','<ul class="ll"><li><b>[워크스페이스]</b> 공식 공지와 자료</li><li><b>[대화방 공지]</b> 짧은 즉시 안내</li><li><b>[대화]</b> 개별 협의</li><li><b>[쪽지]</b> 답장 필요 없는 전달</li><li><b>[드라이브]</b> 함께 쓰는 문서</li></ul><p class="ln">정답이 아니라 출발점. 우리 학교 기준은 TF팀이 함께 정합니다.</p>',cookieStart); }
 
   /* ---------- 게임 2: 답글 정리 ---------- */
   var G2=[['확인했습니다',0],['네 알겠습니다',0],['학년별로 한 번만 작성하면 되나요?',1],['확인했어요~',0],['넵!',0],['확인',0],['링크가 열리지 않는데 권한을 열어 주실 수 있나요?',1],['확인했습니다!',0],['네~',0],['수고하십니다. 확인했습니다',0],['기한 연장은 어렵겠지요?',1],['확인했습니다',0],['알겠습니다',0],['네 확인했습니다',0],['잘 받았습니다',0],['제출은 학년 부장만 하면 되나요?',1],['확인~',0],['네넵',0],['양식에 평가 시기 칸이 없는데 추가해도 되나요?',1],['알겠습니다!',0],['확인했습니다. 감사합니다',0],['넹',0],['확인했어요',0]];
@@ -557,7 +568,7 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
       el.addEventListener('click',h); el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){e.preventDefault();h();} });
       f.insertBefore(el,f.firstChild); sfx('bubble'); i++; setTimeout(add,1600); })();
   }
-  function g2end(){ g2done=true; $$('#g2feed .rep.q').forEach(function(el){ el.classList.add('keep'); el.innerHTML+='<span class="tag">질문 남김</span>'; }); stats.g2.wrong=g2wrong; stamp(2); setTimeout(function(){ result(2,'스탬프 2 획득','<b>5</b>개 질문만 남김 · 실수 <b>'+g2wrong+'</b>','약속 ③·④ 답글과 이모지 (길라잡이 예시)','<ul class="ll"><li><b>[단순 확인]</b> ✅ 이모지</li><li><b>[질문·답변]</b> 공지의 답글</li><li><b>[효과]</b> 담당자가 질문을 놓치지 않고, 모두가 같은 답을 봄</li><li><b>[정할 것]</b> 읽음(✅)과 완료(제출)의 구분</li></ul>',function(){ brief(3,g3start); }); },700); }
+  function g2end(){ g2done=true; $$('#g2feed .rep.q').forEach(function(el){ el.classList.add('keep'); el.innerHTML+='<span class="tag">질문 남김</span>'; }); stats.g2.wrong=g2wrong; stamp(2); setTimeout(function(){ result(2,'스탬프 2 획득','<b>5</b>개 질문만 남김 · 실수 <b>'+g2wrong+'</b>','약속 ③·④ 답글과 이모지 (길라잡이 예시)','<ul class="ll"><li><b>[단순 확인]</b> ✅ 이모지</li><li><b>[질문·답변]</b> 공지의 답글</li><li><b>[효과]</b> 담당자가 질문을 놓치지 않고, 모두가 같은 답을 봄</li><li><b>[정할 것]</b> 읽음(✅)과 완료(제출)의 구분</li></ul>',cookieStart); },700); }
 
   /* ---------- 게임 3: 퇴근 후 알림 끄기 ---------- */
   var G3=[['교무부장','📌 내일 학부모 상담 주간 안내',false],['연구부','연수 수요조사 제출 부탁드립니다',false],['교감','급한 건 아니고요, 내일 회의 자료 미리 공유합니다',false],['교감','⚠️ 긴급: 폭설로 내일 등교 시간 10시로 변경',true],['학년부장','내일 아침 학년 협의 10분만요',false],['정보부','브리티 설치 안내 자료입니다',false],['교무부장','📌 다음 주 학사일정',false],['보건실','⚠️ 긴급: 학생 안전 관련 즉시 확인 요청',true],['교육과정부','평가계획 양식 수정본 공유합니다',false],['행정실','다음 달 출장 계획 제출 안내',false]];
@@ -595,7 +606,7 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
 
   /* ---------- 행복 쿠키 ---------- */
   var fortune=null;
-  function cookieStart(){ fortune=null; (new Image()).src='img/play/cookie-gold.webp'; var g=$('#ckgrid'); g.innerHTML=''; g.classList.remove('locked'); var F=window.FORTUNES||[]; var pool=F.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}).slice(0,8);
+  function cookieStart(){ setTimeout(function(){ sfx('gold'); },250); fortune=null; (new Image()).src='img/play/cookie-gold.webp'; var g=$('#ckgrid'); g.innerHTML=''; g.classList.remove('locked'); var F=window.FORTUNES||[]; var pool=F.map(function(_,i){return i;}).sort(function(){return Math.random()-.5;}).slice(0,8);
     pool.forEach(function(idx,i){ var b=document.createElement('button'); b.type='button'; b.className='ctile'; b.innerHTML='<img src="img/play/cookie.webp" alt="" width="480" height="315"><span class="n">'+(i+1)+'</span>'; b.addEventListener('click',function(){ g.classList.add('locked'); b.classList.add('sel'); openCookie(i+1,idx); }); g.appendChild(b); });
     $('#ckReveal').hidden=true; show('#s-cookie'); }
   function openCookie(n,idx){ var f=(window.FORTUNES||[])[idx]; fortune=f; var box=$('#ckbox'); box.classList.remove('open'); box.classList.toggle('gold',!!f.g); $('#ckImg').src=f.g?'img/play/cookie-gold.webp':'img/play/cookie.webp';
@@ -606,16 +617,18 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
 
   /* ---------- 결과 / 완료 ---------- */
   var nextFn=null;
-  function result(n,eye,stat,lt,lesson,next){ setTimeout(function(){ sfx('clear'); },400); $('#grEyebrow').textContent=eye; $('#grNum').textContent=n; var st=n===1?(stats.g1.ok>=7?3:stats.g1.ok>=5?2:1):n===2?(stats.g2.wrong===0?3:stats.g2.wrong<=2?2:1):(stats.g3.leak===0?3:stats.g3.leak<=1?2:1); $$('#grStars i').forEach(function(i,k){ i.classList.toggle('on',k<st); }); $('#grStat').innerHTML='<span>'+stat+'</span>'; $('#grLesson').innerHTML='<b>'+lt+'</b>'+lesson; $('#grNext').textContent=n===3?'마치기 ▶':'다음 미션 ▶'; nextFn=next; show('#s-gr'); }
+  function result(n,eye,stat,lt,lesson,next){ setTimeout(function(){ sfx('clear'); },400); $('#grEyebrow').textContent='미션 완료 · 스탬프 획득'; $('#grNum').textContent='1'; var st=n===1?(stats.g1.ok>=7?3:stats.g1.ok>=5?2:1):n===2?(stats.g2.wrong===0?3:stats.g2.wrong<=2?2:1):(stats.g3.leak===0?3:stats.g3.leak<=1?2:1); $$('#grStars i').forEach(function(i,k){ i.classList.toggle('on',k<st); }); $('#grStat').innerHTML='<span>'+stat+'</span>'; $('#grLesson').innerHTML='<b>'+lt+'</b>'+lesson; $('#grNext').textContent='마치기 ▶'; nextFn=next; show('#s-gr'); }
   $('#grNext').addEventListener('click',function(){ if(nextFn) nextFn(); });
   function code(){ var d=new Date(); var seed=(d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()); var x=(seed*2654435761)%100000; return 'B'+pad(d.getMonth()+1)+pad(d.getDate())+'-'+('000'+(x%1000)).slice(-3); }
   function finish(f){ sfx('clear'); var d=new Date(); var w=$('#won'); if(f){ $('#wName').textContent=f.t; $('#wM').textContent='미션: '+f.m+' · 행운의 색 '+f.c+' · 숫자 '+f.n+' · 간식 '+f.s; w.hidden=false; } else w.hidden=true;
-    var acc=stats.g1.ok, miss=stats.g2.wrong+stats.g3.leak; var v,desc;
-    if(acc>=7&&miss===0){v='약속 만들기 준비 완료';desc='길라잡이 기준을 다 익혔어요. 이제 우리 학교 약속을 정할 차례입니다.';} else if(acc>=5){v='거의 다 왔어요';desc='쓰임 규칙이 머릿속에 있어요. 7가지 약속을 한 번만 더 보세요.';} else {v='오늘부터 시작';desc='괜찮아요. 이 길라잡이가 바로 그런 학교를 위해 만들어졌어요.';}
-    var total=pts[1]+pts[2]+pts[3]; var rk=(acc>=7&&miss===0)?'S':(acc>=5&&miss<=2)?'A':'B'; var r=$('#rank'); r.textContent=rk; r.className='rank '+rk; $('#ptsTotal').textContent=total; $('#ptsCombo').textContent=bestCombo;
+    var st=played===1?(stats.g1.ok>=7?3:stats.g1.ok>=5?2:1):played===2?(stats.g2.wrong===0?3:stats.g2.wrong<=2?2:1):played===3?(stats.g3.leak===0?3:stats.g3.leak<=1?2:1):1;
+    var rk=st===3?'S':st===2?'A':'B'; var v,desc;
+    if(rk==='S'){v='약속 만들기 준비 완료';desc='길라잡이 기준을 다 익혔어요. 이제 우리 학교 약속을 정할 차례입니다.';} else if(rk==='A'){v='거의 다 왔어요';desc='쓰임 규칙이 머릿속에 있어요. 7가지 약속을 한 번만 더 보세요.';} else {v='오늘부터 시작';desc='괜찮아요. 이 길라잡이가 바로 그런 학교를 위해 만들어졌어요.';}
+    var total=pts[1]+pts[2]+pts[3]; doneMission(played); var r=$('#rank'); r.textContent=rk; r.className='rank '+rk; $('#ptsTotal').textContent=total; $('#ptsCombo').textContent=bestCombo;
     $('#dVerdict').textContent=v; $('#dDesc').textContent=desc; $('#code').textContent=code(); $('#doneTime').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+' 완료'; festaUI(); show('#s-done');
-    try{ localStorage.setItem(DAY_KEY,JSON.stringify({d:today(),rk:rk,total:total,combo:bestCombo,v:v,desc:desc,code:$('#code').textContent,time:$('#doneTime').textContent,f:f?{t:f.t,m:f.m,c:f.c,n:f.n,s:f.s,g:!!f.g}:null})); }catch(e){} }
-  $('#again').addEventListener('click',function(){ earned={1:false,2:false,3:false}; pts={1:0,2:0,3:0}; combo=0; bestCombo=0; $('#stampCnt').textContent='0'; renderMap(); show('#s-intro'); });
+    try{ localStorage.setItem(DAY_KEY,JSON.stringify({d:today(),rk:rk,total:total,combo:bestCombo,v:v,desc:desc,m:played,code:$('#code').textContent,time:$('#doneTime').textContent,f:f?{t:f.t,m:f.m,c:f.c,n:f.n,s:f.s,g:!!f.g}:null})); }catch(e){} }
+  function doneMission(m){ $$('#s-done .three i').forEach(function(i,k){ i.hidden=!!m&&(k+1)!==m; }); $('#ptsCombo').parentNode.hidden=(m!==1); }
+  $('#again').addEventListener('click',function(){ played=0; earned={1:false,2:false,3:false}; pts={1:0,2:0,3:0}; combo=0; bestCombo=0; $('#stampCnt').textContent='0'; renderMap(); show('#s-intro'); });
   renderMap();
 
   /* ---------- 페스타 날 1회: 그날 이미 끝냈으면 완료 화면을 다시 보여 줌 (주소에 ?reset=1 을 붙이면 기록 지움) ---------- */
@@ -625,7 +638,7 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
     var r=null; try{ r=JSON.parse(localStorage.getItem(DAY_KEY)||'null'); }catch(e){}
     if(!festaDay()||!r||r.d!==today()) return;
     festaUI();
-    earned={1:true,2:true,3:true}; $('#stampCnt').textContent='3'; renderMap();
+    played=r.m||0; if(played) earned[played]=true; else earned={1:true,2:true,3:true}; $('#stampCnt').textContent='1'; renderMap(); doneMission(played);
     var sec=$('#s-done'); $('.title3d',sec).textContent='오늘 체험 완료!'; $('.sub3d',sec).textContent='페스타 당일에는 한 번만 참여할 수 있어요.';
     var w=$('#won'); if(r.f){ $('#wName').textContent=r.f.t; $('#wM').textContent='미션: '+r.f.m+' · 행운의 색 '+r.f.c+' · 숫자 '+r.f.n+' · 간식 '+r.f.s; w.hidden=false; } else w.hidden=true;
     var rk=$('#rank'); rk.textContent=r.rk; rk.className='rank '+r.rk; $('#ptsTotal').textContent=r.total; $('#ptsCombo').textContent=r.combo;
