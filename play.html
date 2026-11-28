@@ -491,7 +491,7 @@ body::before{background:url(img/play/sky.webp) center top/cover no-repeat;opacit
   function stamp(n){ sfx('stamp'); earned[n]=true; var c=0; for(var k in earned) if(earned[k]) c++; $('#stampCnt').textContent=c; renderMap(); }
   function pad(n){return (n<10?'0':'')+n;} var DAY_KEY='brity-play-day'; function today(){ var d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
   /* 페스타 날에만 1번 제한. 날짜를 바꾸거나 더하려면 여기만 고치면 됩니다. 미리 보기: 주소에 ?festa=1 */
-  var FESTA_DAYS=['2026-11-28']; function festaDay(){ return FESTA_DAYS.indexOf(today())>=0 || /[?&]festa=1/.test(location.search); }
+  var FESTA_DAYS=[]; /* 공용 컴퓨터로 여러 사람이 이어서 하므로 1번 제한을 끔. 다시 켜려면 ['2026-11-28'] 처럼 날짜를 넣기 */ function festaDay(){ return FESTA_DAYS.indexOf(today())>=0 || /[?&]festa=1/.test(location.search); }
   function confetti(){}
 
   /* ---------- 지도 ---------- */
